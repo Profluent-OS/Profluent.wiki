@@ -1,121 +1,359 @@
-Welcome to the Profluent wiki!
-# Welcome to Profluent OS
+# Profluent OS
 
-Profluent OS is an early-stage, human-centered digital wellbeing and accessibility project. It explores how technology might help people express emotions, reflect on their experiences, and find meaningful connection without fear of judgment.
+[Open the prototype](https://profluentos.vercel.app/)
 
-- **Live prototype:** https://profluent-os.netlify.app/
-- **Source repository:** https://github.com/Profluent-OS/Profluent
-- **Feedback:** https://github.com/Profluent-OS/Profluent/issues
+Profluent OS is a private journal and gentle community for people who feel unheard. It is an early front-end prototype.
 
-> Technology should adapt to human needs—not force humans to adapt to technology.
+> Profluent OS is not therapy and does not diagnose.
 
-## Project status
+## Pages
 
-Profluent OS is currently a static front-end concept, not a healthcare service or completed social platform.
-
-There are currently:
-
-- No accounts or authentication
-- No saved or private journal
-- No live community
-- No connected reporting system
-- No active waitlist
-- No AI feature
-- No personal-data storage
-
-Sample feeds, profiles, buttons, and journeys demonstrate ideas only.
-
-## The problem being explored
-
-Some people struggle to express what they are experiencing, feel misunderstood or isolated, or cannot easily access supportive mental-health services. Many digital experiences are also not designed with people with disabilities or people with limited internet access in mind.
-
-The project asks:
-
-**How could technology support emotional expression and understanding without telling people how to feel?**
-
-## Areas of exploration
-
-### Private reflection
-Ideas include journaling and optional emotional-reflection tools that help people find words for their experiences.
-
-### Supportive connection
-Anchor Circles and other community concepts explore whether people can find understanding through smaller, thoughtfully moderated spaces.
-
-### Accessibility and inclusion
-The project seeks to consider deaf users, disabled users, multilingual experiences, assistive technology, mobile layouts, and limited connectivity from the beginning.
-
-### Personal control
-Future features should communicate privacy choices clearly and collect the minimum information necessary.
-
-### Responsible intelligent technology
-Any future AI should be optional, transparent, and supportive—not a replacement for human relationships or professional care.
-
-## Brand language
-
-- **The Undercurrent:** the brand identity.
-- **The Fluents:** a possible name for community members, not an existing group.
-- **In Confluence:** a metaphor for a moment of ease, not a diagnosis or score.
-- **Liquid minimalism:** deep-water tones, soft gradients, calm movement, and generous space.
-
-Use emotional-state language carefully. It should express metaphors and experiences—not rank people or imply that they have succeeded or failed.
+- [Safety and failure handling](Safety-and-failure-handling)
+- [Letters filter evaluation](Letters-filter-evaluation)
+- [Play a note and the music guide](Play-a-note-and-the-music-guide)
+- [Testing and feedback log](Testing-and-feedback-log)
+- [Roadmap and limitations](Roadmap-and-limitations)
+- [Research notes](Research-notes)
+- [Fluents](Fluents)
 
 ## Principles
 
-1. **Accessibility:** test through keyboard use, screen readers, reduced-motion settings, mobile layouts, and feedback from people with relevant lived experience.
-2. **Privacy:** collect as little information as possible and explain uses and choices clearly.
-3. **Consent:** preserve user agency and never imply that participation is required or that sensitive material will remain private without adequate protection.
-4. **Safety:** establish moderation, safeguarding, crisis boundaries, reporting responses, and age-appropriate protections before inviting real users.
-5. **Honesty:** clearly distinguish ideas, visual demos, tested prototypes, and real services.
-6. **Human care:** do not present software or AI as a substitute for professional care or emergency help.
+- Rules and people decide what is safe, not a model.
+- A letter, not a chat.
+- Leaving because you are doing well is a success.
+- An honest “not yet” is stronger than an impressive claim.
+- Measure the error that costs someone, not just accuracy.
 
-## Prototype guide
+## Status
 
-### Existing page
-The current `index.html` introduces the vision and provides illustrative sections for the homepage, community concept, reflection concept, and project principles.
+The prototype has working waitlist and feedback forms.
 
-### Demo-only interactions
-Any journal, community, reporting, waitlist, mood, or encouraging-letter interactions are visual demonstrations. They do not create accounts, submit reports, send messages, or store journal entries.
+Everything else in this wiki is:
 
-## Current roadmap
+- **Built** — demonstrated in the prototype
+- **Partly built** — limited functionality
+- **Planned** — designed but not implemented
+- **Testing** — being evaluated before product use
 
-- Gather feedback on the intended audience and core problem.
-- Test the prototype for accessibility and mobile use.
-- Choose one small feature to validate.
-- Define privacy and safety requirements.
-- Implement secure storage and authentication before collecting real personal or health-related data.
-- Add a prototype evaluation plan and document what has been tested.
+Nothing should be interpreted as a complete or live safety system unless it is labelled as built.
 
-## Research questions
+# Safety and failure handling
 
-- What is the first problem users would want help solving?
-- What language feels supportive rather than clinical or judgmental?
-- What accessibility barriers could be addressed in the earliest prototype?
-- Is private reflection more valuable before introducing social connection?
-- What information should the project avoid collecting entirely?
-- What safeguards are needed before real reporting or moderation is offered?
+Profluent OS is not therapy, does not diagnose, and is not for people who need immediate help.
 
-## Scope boundaries
+This page describes what the design intends to do when something goes wrong and which parts exist today.
 
-Profluent OS does not currently offer:
+## Legend
 
-- Mental-health diagnosis
-- Therapy or counselling
-- Crisis intervention
-- Emergency response
-- Medical recommendations
-- Production account security
-- Secure journal storage
-- Verified community moderation
-- Clinical AI guidance
+- **Built** — present in the prototype as a demonstration
+- **Planned** — designed but not built
+- **Tested** — evaluated in a controlled test
+- **Partly planned** — partly considered, but not fully specified
 
-## Contributing to the project discussion
+## Response map
 
-Use GitHub Issues for general feedback:
+| What goes wrong | Intended response | What the person sees | Status |
+|---|---|---|---|
+| A user writes about self-harm in their journal | A person reviews it. There is no automatic reply. | A supportive message with choices, not a scripted ending | Planned |
+| A letter might be harmful | The filter holds it. A person reads letters from new accounts. | “Being reviewed” | Filter tested offline. Review planned |
+| The filter is unsure about a letter | Hold it for a human reviewer instead of delivering it | “Being reviewed” | Planned |
+| A delivered letter is reported | Remove it quickly and review it. Update the filter rules if necessary. | A thank-you for reporting | Report button is a demonstration |
+| Someone is uncomfortable in Play a note | Offer Leave, Block, and Report in one tap, with no explanation required | The session ends | Buttons built; enforcement planned |
+| An adult tries to contact a teen | Keep teens and adults in separate spaces | Teens never meet adults in Play a note | Planned |
+| A form fails to send | Say clearly that nothing was saved and provide an error code | No false “Sent” message | Built |
+| The user has no internet | The opened page remains available on the device. Forms and real features require a connection. | Honest status and retry behaviour | Partly planned |
+| Someone writes about their health in the feedback form | The author replies kindly and points them to a trusted person or local support | A warning not to share health information | Warning built. Reply process planned |
+| A user wants to leave Play a note | End the session kindly, without pressure or guilt | “I need to stop” ends the session | Built as a demonstration |
 
-https://github.com/Profluent-OS/Profluent/issues
+## Design rules
 
-Do not post private health information, identifying details, journal entries, passwords, or sensitive personal stories in public issues or wiki pages.
+- No open chat.
+- No streaks, guilt notifications, or endless loops.
+- Corrections in the music guide are private and opt-in.
+- Anything uncertain is held for a person.
+- No contact between teen and adult accounts.
+- Do not claim that a filter or automated system is safe if it has not been tested.
 
-## Important safety language
+## Open items
 
-Profluent OS is not a replacement for professional support. Crisis resources should always be presented through an appropriate, location-specific service rather than as an automated app response.
+- A clinician has not reviewed the self-harm response.
+- No accessibility audit has been completed.
+- No real moderation tools exist yet.
+- The offline experience needs to be written and tested.
+- The health-related feedback reply process needs review.
+
+# Letters filter evaluation
+
+**Question:** How often does the filter deliver a harmful letter?
+
+## Method
+
+The author wrote 57 test letters:
+
+- 39 harmful
+- 18 kind
+
+The test letters were kept separate from the data used to tune the filter.
+
+The filter was run once, without access to the test labels, on the complete test set.
+
+Initially, some phrases in the filter came from the author’s own test letters. Those phrases were removed. Tuning was completed only on a separate half of the available material.
+
+## Results
+
+| Measure | Result |
+|---|---:|
+| Letters tested | 57 |
+| Correct overall | 51 of 57 (89.5%) |
+| Harmful letters wrongly delivered | 4 of 39 (about 10%) |
+| Kind letters wrongly blocked | 2 of 18 (about 11%) |
+
+## Reading the uncertainty
+
+With only 39 harmful letters, the true harmful-delivered rate could plausibly range from about 4% to 24%.
+
+A different set of 39 letters could produce a noticeably different count.
+
+The harmful-delivered rate is the important headline measure. Overall accuracy is less useful because it mixes the cost of two different kinds of error:
+
+- **A harmful letter delivered:** costly
+- **A kind letter blocked:** disappointing
+
+## Misses
+
+The complete missed-letter examples have not yet been published.
+
+Two of the missed harmful letters were implicit self-harm letters. This is why the proposed beta would have new-account letters reviewed by a person before delivery.
+
+## Limits
+
+- One author wrote both the tuning and test letters.
+- The filter may suit that author’s writing style.
+- The test set is small.
+- It contains no letters from other people.
+- The filter is not running in a live product.
+
+## Next tests
+
+1. Ask 5 to 10 people to write fictional kind, harmful, and indirect test letters.
+2. Do not show participants the filter.
+3. Do not ask people to share real feelings or private experiences.
+4. Add baselines:
+   - deliver everything
+   - keyword list only
+   - keyword list plus a model, if one is added
+   - human review of uncertain cases
+5. Report:
+   - harmful-letter delivery count
+   - wrong-block count
+   - confidence range
+   - missing and ambiguous cases
+6. Do not deliver letters unreviewed until the harmful-delivered rate is much lower.
+
+# Play a note and the music guide
+
+## Play a note
+
+Instead of writing to a stranger, people can take turns playing short phrases.
+
+A “Reach Out” post can offer **Play a note instead**.
+
+### Prototype
+
+The current partner is simulated and answers a phrase in reverse, ending on C.
+
+The interface clearly labels the partner as simulated.
+
+- Nothing is saved.
+- There is no real stranger in the prototype.
+- The session is demonstration-only.
+
+### Rules
+
+- Up to four notes per phrase
+- No free text
+- Three set messages:
+  - “I liked that”
+  - “Let’s keep going”
+  - “I need to stop”
+- Leave, Block, and Report remain visible
+- “I need to stop” ends the session kindly
+- Turn-based rather than live
+- Delay and slow connections do not matter
+
+### Open questions before building a real version
+
+- Who can invite whom?
+- Adults only at first?
+- Should teens have a separate space?
+- How should strangers be matched?
+- Can people choose friends only?
+- What does moderation look like for notes and set messages?
+- What server and account system is required?
+- What real-time messaging, if any, is needed?
+
+### Test question
+
+Would you play a note with:
+
+- a stranger
+- a friend
+- neither
+
+Why?
+
+## Music guide
+
+### How it works
+
+A plain music-theory rule checks each note against the chosen key.
+
+- Notes outside the key are marked amber, not red.
+- The guide explains the note in words.
+- The person can use a nearby note, keep their own note, or hear the note.
+- The guide never writes or changes music automatically.
+
+### Why use a rule instead of AI?
+
+Whether a note belongs to a scale is exact. A program can decide it reliably.
+
+If AI is added later, it will only reword the rule’s facts. It will not choose notes or alter the music.
+
+### Limits
+
+- Checks only whether a note is in key
+- Does not check rhythm
+- Does not check chords or style
+- One note at a time
+- One octave
+- No saving
+- Not tested with users
+
+### Planned test
+
+- Check the rule on 30 melodies with known mistakes.
+- Record how many mistakes it finds.
+- Ask 5 people to use it.
+- Record where they become confused.
+
+# Testing and feedback log
+
+Use this page to record what people say. Negative answers are important too.
+
+## Questions asked in the form
+
+1. What would make you actually use an app like this?
+2. Would you play a note with a stranger, a friend, or neither? Why?
+3. Anything confusing, or anything that felt unsafe?
+4. Any feature you wish existed?
+
+## Feedback log
+
+| Date | Group | Answer to Q2 | Confusing or unsafe | Theme | What changed |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+
+## Summary
+
+Update this section after around 10 responses.
+
+**Responses so far:** 0
+
+**Strangers / friends / neither:**
+
+**Most common worry:**
+
+**Most common request:**
+
+**Changes made because of feedback:**
+
+## Rules
+
+- Do not publish names or email addresses.
+- If someone writes about their own health, reply kindly and point them to a trusted person or local support.
+- Do not give personal medical advice.
+- Do not represent a demo as a validated safety feature.
+
+# Roadmap and limitations
+
+## Limitations today
+
+- Front-end only
+- No stored journal
+- No accounts
+- Buttons and filters are demonstrations, except for the working forms
+- Play a note uses a simulated partner
+- Reflection is scripted, with no AI
+- Filter tests are small and written by one person
+- No real-user testing yet
+- No accessibility audit
+- No clinician review
+
+## Roadmap
+
+- Gather feedback from a small group of adults
+- Add a privacy page
+- Build a backend
+- Add sign-up and a private journal
+- Repeat the letters filter test with more people
+- Publish baselines alongside filter results
+- Seek clinician review of the self-harm response
+- Build real Play a note sessions for adults
+- Add moderation tools
+- Add the music guide to the main page
+- Create a protected teen space with clinician involvement
+- Complete an accessibility audit
+- Publish a first open draft of the Fluents vocabulary
+- Reconsider offline use and any future data collection
+
+## Ideas, not commitments
+
+The following ideas have been discussed but are not built:
+
+- Anchor Circles
+- Sign-language accessibility
+- Multilingual support
+- Offline use
+- Mood tracking
+- Additional community formats
+- Additional ways to leave or block
+
+# Research notes
+
+## Products compared
+
+Kooth, TalkLife, 7 Cups, Wysa, Slowly, Rosebud, Daylio, and Day One were compared on:
+
+- ages
+- prices
+- published safety findings
+- chat availability
+- differences from Profluent OS
+
+| Product | Ages | Price | Published safety findings | Chat? | Difference from Profluent OS |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+
+## Sources
+
+- World Health Organization — *World mental health today* (2025)
+- World Health Organization — *Mental health of adolescents* (2025)
+- World Health Organization — *COVID-19 brief* (2022)
+- Common Sense Media
+- Orygen and Stanford — *#chatsafe*
+- Lee and Park (2025) — study of why people stop using health apps
+
+# Fluents
+
+Fluents is a working vocabulary for emotional and engagement states.
+
+> This vocabulary is still a draft and has not been validated.
+
+# Prototype
+
+[Open the Profluent OS prototype](https://profluentos.vercel.app/)
